@@ -1,0 +1,18 @@
+[
+  {
+    "file": "65d0b7cc0cd8447c8ca43b2a1774d1a5.jpg",
+    "title": "My First Hackathon",
+    "date": "Sept 2025",
+    "location": "Austin,TX",
+    "tag": "Hackathon",
+    "description": "An amazing 25-hour experience (thanks, daylight saving time, for the extra hour \ud83d\ude04)!\r\n\r\nI had the opportunity to build BEVO Search, a semantic email search tool that searches by meaning instead of just keywords. More importantly, I met so many talented people among 900+ hackers, learned from experienced engineers and fellow students, and made some great friends from UT Austin and beyond."
+  },
+  {
+    "file": "9c5450e1e6764b7ab2a87fe237049830.jpg",
+    "title": "Spectrum Sizzle",
+    "date": "July 2026",
+    "location": "Waco,TX",
+    "tag": "Spectrum Sizzle",
+    "description": "Spectrum Sizzle was more than just a technical workshop. It was a week filled with learning, collaboration, and meeting incredible people. I learned so much about wireless communications, radar systems, and spectrum engineering through hands on labs and engaging sessions, but what made the experience truly special were the people I met along the way. From fellow students to mentors, researchers, and industry professionals, every conversation offered a new perspective and made the week even more meaningful. I am grateful for the friendships, connections, and memories from Spectrum Sizzle, and I would love to introduce some of the amazing people who made this experience unforgettable."
+  }
+]

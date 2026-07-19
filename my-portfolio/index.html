@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="office">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arjit Magar | Electrical Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <script>
+        (function() {
+            var valid = ['dark','light','office'];
+            var saved = localStorage.getItem('theme');
+            var t = valid.includes(saved) ? saved : 'office';
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="logo">AM</div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#gallery">Events</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+        <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#gallery">Events</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-inner">
+        <div class="badge"><span class="badge-dot"></span> 🏁 Lights Out · Season '28</div>
+        <h1 class="hero-name">Arjit Magar</h1>
+        <p class="hero-subtitle"><span id="typed"></span><span class="cursor"></span></p>
+        <p class="hero-bio">
+            Welcome to my Grand Prix. EE student at Texas State — running full throttle on embedded systems, robotics, and applied machine learning.
+        </p>
+        <div class="hero-cta">
+            <a href="#projects" class="btn-grad">View My Work</a>
+            <a href="#contact" class="btn-ghost">Get In Touch</a>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>scroll</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <p class="sec-label">01 — About</p>
+        <h2 class="sec-title">Who I <span>Am</span></h2>
+        <div class="about-grid reveal">
+            <div class="img-frame">
+                <img src="src/assets/images/profile-headshot.jpg" alt="Arjit Magar">
+            </div>
+            <div class="about-text">
+                <h3>Engineer &amp; Researcher<br>Building Real Things</h3>
+                <p>I'm a sophomore at Texas State University studying Electrical Engineering with a Computer Engineering focus and a minor in Applied Mathematics. I care deeply about making systems that work reliably, from microcontroller firmware to data analysis pipelines.</p>
+                <p>Currently I'm doing undergraduate research in the Lee Lab on semiconductor device characterization, engineering a driver display for the Formula SAE team, and helping students master circuit analysis as an SI Leader.</p>
+                <div class="stats">
+                    <div class="stat"><div class="stat-n">4.0</div><div class="stat-l">Eng. GPA</div></div>
+                    <div class="stat"><div class="stat-n" id="project-count">4</div><div class="stat-l">Active Projects</div></div>
+                    <div class="stat"><div class="stat-n">2026</div><div class="stat-l">Research Start</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <div class="container">
+        <p class="sec-label">02 — Education</p>
+        <h2 class="sec-title">Academic <span>Background</span></h2>
+        <div class="card reveal">
+            <div class="edu-inner">
+                <div class="edu-icon">
+                    <img src="src/assets/images/txst-logo.jpg" alt="Texas State University">
+                </div>
+                <div>
+                    <div class="edu-degree">B.S. Electrical Engineering — Computer Engineering</div>
+                    <div class="edu-school">Texas State University, San Marcos, TX</div>
+                    <div class="edu-meta">
+                        <span>Ingram School of Engineering · ABET Accredited</span>
+                        <span>Expected May 2028</span>
+                        <span>Minor: Applied Mathematics</span>
+                        <span class="gpa">GPA: 4.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="awards reveal">
+            <div class="award award--gold">
+                <div class="award-icon">🏆</div>
+                <div class="award-body">
+                    <div class="award-title">President's List</div>
+                    <div class="award-sub">Fall 2024 – Spring 2025</div>
+                </div>
+            </div>
+            <div class="award award--blue">
+                <div class="award-icon">⭐</div>
+                <div class="award-body">
+                    <div class="award-title">Honors Scholar</div>
+                    <div class="award-sub">Texas State University</div>
+                </div>
+            </div>
+            <div class="award award--green">
+                <div class="award-icon">📋</div>
+                <div class="award-body">
+                    <div class="award-title">Dean's List</div>
+                    <div class="award-sub">College of Engineering</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="container">
+        <p class="sec-label">03 — Experience &amp; Research</p>
+        <h2 class="sec-title">What I've <span>Done</span></h2>
+        <div class="exp-grid reveal">
+            <div>
+                <div class="exp-head">Work Experience</div>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-date">Jan 2026 – Present</div>
+                        <div class="tl-role">Circuits I Supplemental Instruction Leader</div>
+                        <div class="tl-org">Texas State University, San Marcos, TX</div>
+                        <ul class="tl-ul">
+                            <li>Conducted weekly sessions to help 50+ students on nodal/mesh analysis, Kirchhoff's laws, and Thevenin/Norton equivalent to solve complex electrical circuit problems</li>
+                            <li>Collaborated with electrical engineering faculty to assess student performance and developed structured and targeted learning session plans</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-date">Aug 2025 – Present</div>
+                        <div class="tl-role">Leadership &amp; Service Council</div>
+                        <div class="tl-org">Texas State University, San Marcos, TX</div>
+                        <ul class="tl-ul">
+                            <li>Assisted with coordination and execution of leadership &amp; service initiatives such as Bobcats Lead, Lunch with Lead, Presentation Nights, and Service Saturdays</li>
+                            <li>Facilitated peer-to-peer leadership development workshops for 100+ students at retreats, helping them strengthen leadership skills and build confidence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="exp-head">Research</div>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-date">Feb 2026 – Present</div>
+                        <div class="tl-role">Undergraduate Research Assistant</div>
+                        <div class="tl-org">Lee Lab, Texas State University, San Marcos, TX</div>
+                        <ul class="tl-ul">
+                            <li>Implemented a Python-based Transfer Length Method extraction pipeline using linear regression to characterize sheet and contact resistance from multi-device measurements, validated against TCAD simulations</li>
+                            <li>Built Matplotlib boxplots to visualize resistance distributions across voltage sweeps, making results from 1,000+ device combinations easy to interpret</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <p class="sec-label">04 — Projects</p>
+        <h2 class="sec-title">Things I've <span>Built</span></h2>
+        <div class="proj-grid">
+            <div class="card reveal">
+                <img src="src/assets/images/project-drivers-display.jpg" alt="Driver's Display" class="proj-img" style="object-position: center 30%;">
+                <div class="tags">
+                    <span class="tag">ESP32</span><span class="tag">CAN Bus</span>
+                    <span class="tag">Embedded C</span><span class="tag">OLED</span>
+                </div>
+                <div class="proj-title">Driver's Display — Formula SAE</div>
+                <p class="proj-desc">ESP32-based cockpit display with real-time vehicle telemetry over the CAN bus. Built embedded C firmware to decode CAN messages and render driver-critical data reliably on an OLED screen.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-jitbot.jpg" alt="JitBot Sumo Bot" class="proj-img" style="height:220px; object-position: center 20%; filter: saturate(1.1) contrast(1.08) brightness(0.88) drop-shadow(0 4px 16px rgba(26,107,255,0.25));">
+                <div class="tags">
+                    <span class="tag">Arduino</span><span class="tag">L298N</span>
+                    <span class="tag">RF 2.4GHz</span><span class="tag">Mecanum</span>
+                </div>
+                <div class="proj-title">JitBot — Competitive Sumo Bot</div>
+                <p class="proj-desc">Led a 4-person team to design and build a Sumo Bot with mecanum wheel kinematics, custom PWM motor control via L298N, and a 2.4 GHz RF system — securing 3 wins in 5 competitive rounds at IEEE RAS.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-tlm-research.svg" alt="TLM Research" class="proj-img">
+                <div class="tags">
+                    <span class="tag">Python</span><span class="tag">Linear Regression</span>
+                    <span class="tag">TCAD</span><span class="tag">TLM</span>
+                </div>
+                <div class="proj-title">TLM Extraction Pipeline</div>
+                <p class="proj-desc">End-to-end Transfer Length Method pipeline extracting sheet and contact resistance from multi-device combinatorial measurements, with visualization of device-to-device variation and TCAD simulation validation.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-rf-modulation.jpg" alt="RF Modulation System" class="proj-img" style="object-fit: contain; height: 220px;">
+                <div class="tags">
+                    <span class="tag">MATLAB</span><span class="tag">AM/FM</span>
+                    <span class="tag">RF</span><span class="tag">Signal Processing</span>
+                </div>
+                <div class="proj-title">Spectrum Sizzler — RF Modulation System</div>
+                <p class="proj-desc">MATLAB-based AM/FM communication system implementing modulation, demodulation, filtering, and audio signal recovery. Successfully transmitted, received, and decoded audio and digital messages over RF channels under real-world conditions.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-disaid.jpg" alt="DisAID Disaster Response Assistant" class="proj-img" style="object-fit: contain; background: #fff;">
+                <div class="tags">
+                    <span class="tag">React</span><span class="tag">Node.js</span>
+                    <span class="tag">Express</span><span class="tag">SQLite</span>
+                    <span class="tag">Gemini API</span>
+                </div>
+                <div class="proj-date">June 2026 – Present</div>
+                <div class="proj-title">DisAID — Disaster Response Assistant</div>
+                <p class="proj-desc">Built a full-stack disaster response app that triages a user's help request as emergency or non-emergency and either routes them to the right resource or pulls in their live location to connect them with the right authority. Integrated the Google Gemini API to reason over user input, significantly cutting the back-and-forth typically required with a human dispatcher for routine requests.</p>
+            </div>
+            <div class="card reveal">
+                <div class="proj-img proj-img-placeholder">👾</div>
+                <div class="tags">
+                    <span class="tag">Java</span><span class="tag">OOP</span>
+                    <span class="tag">SOLID</span><span class="tag">Event-Driven</span>
+                </div>
+                <div class="proj-date">January 2026 – May 2026</div>
+                <div class="proj-title">Space Invaders Game</div>
+                <p class="proj-desc">Rebuilt a Java Space Invaders game from a tangled single class into separate input, logic, and rendering components following SRP and OCP principles, making it far easier to add features without breaking existing code. Added support for custom sprites, backgrounds, music, and continuous shooting through event-driven programming and custom exceptions, so players can tweak gameplay without touching the underlying code.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-bevo-search.jpg" alt="BEVO Search" class="proj-img">
+                <div class="tags">
+                    <span class="tag">Python</span><span class="tag">SQL</span>
+                    <span class="tag">InterSystems IRIS</span><span class="tag">C#</span>
+                </div>
+                <div class="proj-date">November 2025 – Present</div>
+                <div class="proj-title">BEVO Search</div>
+                <p class="proj-desc">Developed a semantic email search tool that pulls messages from Gmail via the Google API and converts them into vectors with sentence_transformers to search by meaning instead of exact keyword matches. Tested against a set of 50 emails and found it surfaced roughly 20% more relevant results than exact-keyword search by matching on meaning instead of literal wording.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <p class="sec-label">05 — Skills</p>
+        <h2 class="sec-title">Technical <span>Toolkit</span></h2>
+        <div class="skills-grid">
+            <div class="card reveal">
+                <div class="skill-cat">Programming</div>
+                <div class="skill-item">
+                    <div class="skill-row"><span>Python</span><span>90%</span></div>
+                    <div class="bar"><div class="bar-fill" data-w="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-row"><span>C / Embedded C</span><span>85%</span></div>
+                    <div class="bar"><div class="bar-fill" data-w="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-row"><span>C++</span><span>80%</span></div>
+                    <div class="bar"><div class="bar-fill" data-w="80"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-row"><span>MATLAB</span><span>75%</span></div>
+                    <div class="bar"><div class="bar-fill" data-w="75"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-row"><span>Java</span><span>70%</span></div>
+                    <div class="bar"><div class="bar-fill" data-w="70"></div></div>
+                </div>
+            </div>
+            <div class="card reveal">
+                <div class="skill-cat">Hardware &amp; Tools</div>
+                <div class="chips">
+                    <div class="chip">⚡ ESP32</div>
+                    <div class="chip">🔧 Arduino</div>
+                    <div class="chip">📟 L298N</div>
+                    <div class="chip">📺 OLED</div>
+                    <div class="chip">📡 CAN Bus</div>
+                    <div class="chip">🔬 Oscilloscope</div>
+                    <div class="chip">📈 Bode Analyzer</div>
+                    <div class="chip">⚙️ Function Generator</div>
+                    <div class="chip">🔌 DMM</div>
+                    <div class="chip">⚡ LT Spice</div>
+                    <div class="chip">🖥️ Unix / BASH</div>
+                    <div class="chip">💻 Git / GitHub</div>
+                </div>
+            </div>
+            <div class="card reveal" style="grid-column: 1 / -1;">
+                <div class="skill-cat">Domain Knowledge</div>
+                <div class="domain-grid" style="margin-top: 0.75rem;">
+                    <div class="domain-box blue">
+                        <div class="domain-head">Circuits</div>
+                        <p>Nodal &amp; Mesh Analysis · KVL/KCL · Circuit Theorems · AC/DC Analysis · LT Spice Simulation</p>
+                    </div>
+                    <div class="domain-box purple">
+                        <div class="domain-head">Embedded Systems</div>
+                        <p>Firmware Dev · PWM Control · CAN Protocol · SPI / I2C · Real-Time Data Handling</p>
+                    </div>
+                    <div class="domain-box pink">
+                        <div class="domain-head">Research</div>
+                        <p>TLM Extraction · Linear Regression · Device Characterization · TCAD Validation · Statistical Analysis</p>
+                    </div>
+                    <div class="domain-box blue">
+                        <div class="domain-head">Mathematics</div>
+                        <p>Linear Algebra · Differential Equations · Applied Statistics · Numerical Methods</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <p class="sec-label">06 — Life Events</p>
+        <h2 class="sec-title">Moments &amp; <span>Memories</span></h2>
+        <p class="sec-sub">A personal record of adventures, milestones, and the people along the way.</p>
+        <div id="gallery-content"></div>
+        <button class="add-memory-btn" id="add-memory-btn" title="Add a memory" aria-label="Add a memory">＋</button>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev">‹</button>
+    <img id="lb-img" src="" alt="">
+    <div class="lb-caption" id="lb-caption"></div>
+    <button class="lb-nav lb-next" id="lb-next">›</button>
+</div>
+
+<!-- ADD / EDIT MEMORY MODAL -->
+<div class="modal-overlay" id="memory-modal">
+    <div class="modal-box">
+        <button class="modal-close" id="memory-modal-close" aria-label="Close">✕</button>
+        <h3 class="modal-title" id="memory-modal-title">Add a Memory</h3>
+        <p class="modal-sub" id="memory-modal-sub">Protected — enter the PIN to add a photo.</p>
+        <form id="memory-form">
+            <input type="hidden" id="mf-edit-file" value="">
+            <div class="form-row">
+                <label for="mf-pin">PIN</label>
+                <input type="password" id="mf-pin" inputmode="numeric" autocomplete="off" required>
+            </div>
+            <div class="form-row">
+                <label for="mf-file" id="mf-file-label">Photo</label>
+                <input type="file" id="mf-file" accept="image/*">
+            </div>
+            <div class="form-row">
+                <label for="mf-title">Title</label>
+                <input type="text" id="mf-title" placeholder="e.g. Formula SAE Season Opener" required>
+            </div>
+            <div class="form-row">
+                <label for="mf-description">Description</label>
+                <textarea id="mf-description" rows="3" placeholder="A short caption or story behind this photo"></textarea>
+            </div>
+            <div class="form-grid">
+                <div class="form-row">
+                    <label for="mf-date">Date</label>
+                    <input type="text" id="mf-date" placeholder="e.g. May 2026">
+                </div>
+                <div class="form-row">
+                    <label for="mf-location">Location</label>
+                    <input type="text" id="mf-location" placeholder="e.g. San Marcos, TX">
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="mf-tag">Tag</label>
+                <input type="text" id="mf-tag" placeholder="e.g. Racing">
+            </div>
+            <p class="modal-error" id="memory-modal-error"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-danger" id="memory-delete" hidden>Delete Memory</button>
+                <button type="submit" class="btn-grad" id="memory-submit">Add to Gallery</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- RESUME -->
+<section id="resume">
+    <div class="container">
+        <p class="sec-label">08 — Resume</p>
+        <h2 class="sec-title">My <span>Resume</span></h2>
+        <div class="resume-card card reveal">
+            <div class="resume-left">
+                <div class="resume-icon">📄</div>
+                <div>
+                    <div class="resume-title">Arjit Magar — Resume</div>
+                    <div class="resume-meta">Electrical Engineering · Texas State University · 2025</div>
+                </div>
+            </div>
+            <div class="resume-actions">
+                <a href="resume/resume.pdf" target="_blank" class="btn-grad">View PDF</a>
+                <a href="resume/resume.pdf" download class="btn-ghost">Download</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <p class="sec-label">09 — Contact</p>
+        <h2 class="sec-title">Let's <span>Connect</span></h2>
+        <div class="reveal">
+            <div class="contact-box">
+                <h3>Open to Opportunities</h3>
+                <p>Looking for internships in embedded systems, hardware design, or research — Summer / Fall 2026 and beyond.</p>
+                <a href="mailto:internarjit@gmail.com" class="btn-grad">Send an Email</a>
+                <div class="contact-links">
+                    <a href="mailto:internarjit@gmail.com" class="clink">✉ internarjit@gmail.com</a>
+                    <a href="https://linkedin.com/in/arjitmagar" class="clink" target="_blank">🔗 linkedin.com/in/arjitmagar</a>
+                    <a href="tel:7373885247" class="clink">📞 737-388-5247</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>Arjit Magar · San Marcos, TX · 2025</footer>
+
+<script src="src/js/main.js"></script>
+</body>
+</html>
