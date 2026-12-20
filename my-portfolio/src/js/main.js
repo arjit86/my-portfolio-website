@@ -207,6 +207,7 @@
                 location: e.location || '',
                 tag: e.tag || '',
                 description: e.description || '',
+                photos: (e.photos || []).map(p => GALLERY_DIR + p),
             }))
             .sort((a, b) => parseEventDate(b.date) - parseEventDate(a.date));
     }
@@ -255,6 +256,7 @@
             card.innerHTML = `
                 <div class="event-photo">
                     <img src="${escapeHtml(evt.url)}" alt="${escapeHtml(evt.title)}" loading="lazy">
+                    ${evt.photos && evt.photos.length ? `<span class="event-photo-count">+${evt.photos.length}</span>` : ''}
                     ${apiAvailable ? `
                     <div class="event-actions">
                         <button class="event-action-btn event-edit-btn" title="Edit" aria-label="Edit">✎</button>
@@ -284,17 +286,25 @@
         requestAnimationFrame(() => grid.classList.add('in'));
     }
 
+    // Every photo of every event, in order, so the lightbox arrows step
+    // through an event's extra photos before moving to the next event.
+    function slides() {
+        return events.flatMap((evt, i) =>
+            [evt.url, ...(evt.photos || [])].map((url, n, all) => ({ evt, i, url, n, total: all.length })));
+    }
+
     function renderCaption() {
-        const evt = events[current];
+        const slide = slides()[current];
+        const evt = slide.evt;
         const caption = document.getElementById('lb-caption');
         caption.innerHTML = `
-            <div class="lb-cap-title">${escapeHtml(evt.title)}</div>
+            <div class="lb-cap-title">${escapeHtml(evt.title)}${slide.total > 1 ? ` <span class="lb-cap-count">${slide.n + 1} / ${slide.total}</span>` : ''}</div>
             ${evt.description ? `<div class="lb-cap-desc">${escapeHtml(evt.description)}</div>` : ''}`;
     }
 
     function openLightbox(i) {
-        current = i;
-        document.getElementById('lb-img').src = events[current].url;
+        current = slides().findIndex(s => s.i === i);
+        document.getElementById('lb-img').src = slides()[current].url;
         renderCaption();
         document.getElementById('lightbox').classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -306,10 +316,11 @@
     }
 
     function navigate(dir) {
-        current = (current + dir + events.length) % events.length;
+        const all = slides();
+        current = (current + dir + all.length) % all.length;
         const img = document.getElementById('lb-img');
         img.style.opacity = '0';
-        setTimeout(() => { img.src = events[current].url; img.style.opacity = '1'; renderCaption(); }, 150);
+        setTimeout(() => { img.src = all[current].url; img.style.opacity = '1'; renderCaption(); }, 150);
     }
 
     document.getElementById('lb-img').style.transition = 'opacity 0.15s';
@@ -492,7 +503,7 @@
 function updateNavBg() {
     const theme = document.documentElement.dataset.theme;
     const scrolled = scrollY > 60;
-    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)' };
+    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)', linux: 'rgba(14,16,20,0.94)' };
     document.getElementById('nav').style.background = scrolled ? (scrolledBg[theme] || scrolledBg.dark) : 'var(--nav-bg)';
 }
 window.addEventListener('scroll', updateNavBg);
@@ -501,8 +512,8 @@ window.addEventListener('scroll', updateNavBg);
 (function() {
     const btn  = document.getElementById('theme-btn');
     const root = document.documentElement;
-    const cycle = ['dark', 'light', 'office'];
-    const icons  = { dark: '🌑', light: '🌙', office: '💼' };
+    const cycle = ['dark', 'light', 'office', 'linux'];
+    const icons  = { dark: '🌑', light: '🌙', office: '💼', linux: '🐧' };
 
     function applyTheme(theme) {
         root.dataset.theme = theme;
@@ -512,7 +523,7 @@ window.addEventListener('scroll', updateNavBg);
     }
 
     const saved = localStorage.getItem('theme');
-    applyTheme(saved || 'office');
+    applyTheme(cycle.includes(saved) ? saved : 'office');
 
     btn.addEventListener('click', () => {
         const cur  = root.dataset.theme;
@@ -520,4 +531,53 @@ window.addEventListener('scroll', updateNavBg);
         const next = cycle[(idx + 1) % cycle.length];
         applyTheme(next);
     });
+})();
+
+/* ===== TOP BAR CLOCK (linux theme) ===== */
+(function() {
+    const el = document.getElementById('tray-clock');
+    if (!el) return;
+    function tick() {
+        el.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    tick();
+    setInterval(tick, 15000);
+})();
+
+/* ===== HERO TERMINAL (linux theme) ===== */
+(function() {
+    const el = document.getElementById('term-cmd');
+    if (!el) return;
+    const cmds = [
+        'cat ~/about.txt',
+        'ls ~/projects',
+        'cd ~/projects/drivers-display && idf.py flash monitor',
+        'candump can0 | grep FSAE',
+        './jitbot --drive mecanum --mode sumo',
+        'python3 tlm_extract.py --devices 1000 --plot boxplot',
+        'matlab -batch "spectrum_sizzler"',
+        'cd ~/projects/disaid && npm run dev',
+        'java -jar space-invaders.jar',
+        'python3 bevo_search.py "hackathon emails"',
+        'sbatch --job-name=bobcats sc26_cluster.slurm',
+        'ls ~/events',
+        './contact.sh --say-hi',
+    ];
+    let ci = 0, pos = 0, deleting = false;
+    function step() {
+        // Only animate while the linux theme is showing it
+        if (document.documentElement.dataset.theme !== 'linux') {
+            return setTimeout(step, 1000);
+        }
+        const cmd = cmds[ci];
+        if (!deleting) {
+            el.textContent = cmd.slice(0, ++pos);
+            if (pos === cmd.length) { deleting = true; return setTimeout(step, 1600); }
+            return setTimeout(step, 55 + Math.random() * 60);
+        }
+        el.textContent = cmd.slice(0, --pos);
+        if (pos === 0) { deleting = false; ci = (ci + 1) % cmds.length; return setTimeout(step, 350); }
+        setTimeout(step, 25);
+    }
+    step();
 })();

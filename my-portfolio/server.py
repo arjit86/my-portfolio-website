@@ -158,10 +158,15 @@ def list_images():
 def list_events():
     files = [f for f in sorted(os.listdir(GALLERY_DIR)) if allowed(f)]
     metadata = {e['file']: e for e in read_events() if isinstance(e, dict) and 'file' in e}
+    # Extra photos belong to an event; they shouldn't show up as events of their own.
+    extras = {p for e in metadata.values() for p in e.get('photos', [])}
 
     result = []
     for filename in files:
+        if filename in extras:
+            continue
         meta = metadata.get(filename, {})
+        photos = [p for p in meta.get('photos', []) if os.path.isfile(os.path.join(GALLERY_DIR, p))]
         title = meta.get('title') or filename.rsplit('.', 1)[0].replace('-', ' ').replace('_', ' ').title()
         result.append({
             'file': filename,
@@ -171,6 +176,7 @@ def list_events():
             'location': meta.get('location', ''),
             'tag': meta.get('tag', ''),
             'description': meta.get('description', ''),
+            'photos': [f'/images/gallery/{p}' for p in photos],
         })
     result.sort(key=lambda r: parse_event_date(r['date']), reverse=True)
     return jsonify(result)
@@ -258,7 +264,13 @@ def delete_image(filename):
         abort(404)
     os.remove(path)
 
-    events = [e for e in read_events() if e.get('file') != filename]
+    events = read_events()
+    entry = next((e for e in events if e.get('file') == filename), None)
+    for extra in (entry or {}).get('photos', []):
+        extra_path = os.path.join(GALLERY_DIR, os.path.basename(extra))
+        if os.path.isfile(extra_path):
+            os.remove(extra_path)
+    events = [e for e in events if e.get('file') != filename]
     write_events(events)
 
     return jsonify({'deleted': filename})

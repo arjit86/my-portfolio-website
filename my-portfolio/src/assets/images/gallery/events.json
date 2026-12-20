@@ -14,5 +14,28 @@
     "location": "Waco,TX",
     "tag": "Spectrum Sizzle",
     "description": "Spectrum Sizzle was more than just a technical workshop. It was a week filled with learning, collaboration, and meeting incredible people. I learned so much about wireless communications, radar systems, and spectrum engineering through hands on labs and engaging sessions, but what made the experience truly special were the people I met along the way. From fellow students to mentors, researchers, and industry professionals, every conversation offered a new perspective and made the week even more meaningful. I am grateful for the friendships, connections, and memories from Spectrum Sizzle, and I would love to introduce some of the amazing people who made this experience unforgettable."
+  },
+  {
+    "file": "37374f18d57b4bafbd4f770f24e47353.jpg",
+    "photos": [
+      "8b9af0379e184917a7f6f0184b4c72dd.jpg",
+      "2ab9176cdbdb43eea766a4ca50b389bd.jpg"
+    ],
+    "title": "My First Conference",
+    "date": "July 26\u201330, 2026",
+    "location": "Minneapolis, MN",
+    "tag": "PEARC26",
+    "description": "My first conference, and it was a 10/10 experience! I attended PEARC26 (Practice and Experience in Advanced Research Computing) as a Student Program Prot\u00e9g\u00e9 and first-time attendee.\n\nI learned a lot about high-performance computing (HPC) and research computing through the talks and sessions. More importantly, I connected with so many people, from students to researchers and professionals in the field, and met these awesome friends along the way! I'm grateful for every conversation and connection from this week in Minneapolis."
+  },
+  {
+    "file": "00f0241919a54d8f98fa202283c6af81.jpg",
+    "photos": [
+      "5be3e3ec7e1e45e3a9f3281cd8cdab65.jpg"
+    ],
+    "title": "Bobcats at SC26",
+    "date": "November 15\u201320, 2026",
+    "location": "Chicago, IL",
+    "tag": "SC26",
+    "description": "Our team, the Bobcats, represented Texas State University in the Student Cluster Competition at SC26 \u2014 the first time TXST has ever competed!\n\nSC is the biggest conference in high-performance computing, and getting to build, tune, and run a cluster alongside teams from around the world was an incredible experience. Huge thanks to my teammates and everyone who supported us along the way. Proud to have helped put Texas State on the SCC map."
   }
 ]

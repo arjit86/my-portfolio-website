@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arjit Magar | Electrical Engineer</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/css/styles.css">
     <script>
         (function() {
-            var valid = ['dark','light','office'];
+            var valid = ['dark','light','office','linux'];
             var saved = localStorage.getItem('theme');
             var t = valid.includes(saved) ? saved : 'office';
             document.documentElement.dataset.theme = t;
@@ -27,11 +28,11 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#gallery">Events</a></li>
-        <li><a href="#resume">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-        <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+        <span class="tray-clock" id="tray-clock" aria-hidden="true"></span>
+        <button class="theme-btn" id="theme-btn" title="Switch theme" aria-label="Switch theme">🌙</button>
         <button class="menu-btn" id="menu-btn" aria-label="Toggle menu">
             <span></span><span></span><span></span>
         </button>
@@ -47,7 +48,6 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#gallery">Events</a></li>
-        <li><a href="#resume">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 </div>
@@ -56,11 +56,12 @@
 <section id="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-inner">
-        <div class="badge"><span class="badge-dot"></span> 🏁 Lights Out · Season '28</div>
+        <div class="badge"><span class="badge-dot"></span> <span class="badge-default">🏁 Lights Out · Season '28</span><span class="badge-term" aria-hidden="true"><span class="term-prompt">arjit@bobcat:~$</span> <span id="term-cmd"></span><span class="term-caret"></span></span></div>
         <h1 class="hero-name">Arjit Magar</h1>
         <p class="hero-subtitle"><span id="typed"></span><span class="cursor"></span></p>
         <p class="hero-bio">
-            Welcome to my Grand Prix. EE student at Texas State — running full throttle on embedded systems, robotics, and applied machine learning.
+            <span class="bio-default">Welcome to my Grand Prix. EE student at Texas State — running full throttle on embedded systems, robotics, and applied machine learning.</span>
+            <span class="bio-linux">EE student @ Texas State. I write firmware, build robots, train ML models, and run the big jobs on clusters. <code>sudo make it work</code></span>
         </p>
         <div class="hero-cta">
             <a href="#projects" class="btn-grad">View My Work</a>
@@ -87,7 +88,7 @@
                 <p>I'm a sophomore at Texas State University studying Electrical Engineering with a Computer Engineering focus and a minor in Applied Mathematics. I care deeply about making systems that work reliably, from microcontroller firmware to data analysis pipelines.</p>
                 <p>Currently I'm doing undergraduate research in the Lee Lab on semiconductor device characterization, engineering a driver display for the Formula SAE team, and helping students master circuit analysis as an SI Leader.</p>
                 <div class="stats">
-                    <div class="stat"><div class="stat-n">4.0</div><div class="stat-l">Eng. GPA</div></div>
+                    <div class="stat"><div class="stat-n">3.96</div><div class="stat-l">GPA</div></div>
                     <div class="stat"><div class="stat-n" id="project-count">4</div><div class="stat-l">Active Projects</div></div>
                     <div class="stat"><div class="stat-n">2026</div><div class="stat-l">Research Start</div></div>
                 </div>
@@ -113,7 +114,7 @@
                         <span>Ingram School of Engineering · ABET Accredited</span>
                         <span>Expected May 2028</span>
                         <span>Minor: Applied Mathematics</span>
-                        <span class="gpa">GPA: 4.0</span>
+                        <span class="gpa">GPA: 3.96</span>
                     </div>
                 </div>
             </div>
@@ -406,31 +407,10 @@
     </div>
 </div>
 
-<!-- RESUME -->
-<section id="resume">
-    <div class="container">
-        <p class="sec-label">08 — Resume</p>
-        <h2 class="sec-title">My <span>Resume</span></h2>
-        <div class="resume-card card reveal">
-            <div class="resume-left">
-                <div class="resume-icon">📄</div>
-                <div>
-                    <div class="resume-title">Arjit Magar — Resume</div>
-                    <div class="resume-meta">Electrical Engineering · Texas State University · 2025</div>
-                </div>
-            </div>
-            <div class="resume-actions">
-                <a href="resume/resume.pdf" target="_blank" class="btn-grad">View PDF</a>
-                <a href="resume/resume.pdf" download class="btn-ghost">Download</a>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
     <div class="container">
-        <p class="sec-label">09 — Contact</p>
+        <p class="sec-label">07 — Contact</p>
         <h2 class="sec-title">Let's <span>Connect</span></h2>
         <div class="reveal">
             <div class="contact-box">
