@@ -130,6 +130,7 @@
 (function() {
     const phrases = [
         'Electrical Engineer',
+        'HPC & Parallel Computing',
         'Embedded Systems Dev',
         'Undergraduate Researcher',
         'Formula SAE Engineer',
@@ -503,7 +504,7 @@
 function updateNavBg() {
     const theme = document.documentElement.dataset.theme;
     const scrolled = scrollY > 60;
-    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)', linux: '#101214' };
+    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)', linux: '#000000' };
     document.getElementById('nav').style.background = scrolled ? (scrolledBg[theme] || scrolledBg.dark) : 'var(--nav-bg)';
 }
 window.addEventListener('scroll', updateNavBg);
@@ -518,12 +519,12 @@ window.addEventListener('scroll', updateNavBg);
     function applyTheme(theme) {
         root.dataset.theme = theme;
         btn.textContent = icons[theme] || '🌑';
-        localStorage.setItem('theme', theme);
+        localStorage.setItem('theme-v2', theme);
         updateNavBg();
     }
 
-    const saved = localStorage.getItem('theme');
-    applyTheme(cycle.includes(saved) ? saved : 'office');
+    const saved = localStorage.getItem('theme-v2');
+    applyTheme(cycle.includes(saved) ? saved : 'linux');
 
     btn.addEventListener('click', () => {
         const cur  = root.dataset.theme;
@@ -559,7 +560,9 @@ window.addEventListener('scroll', updateNavBg);
         'cd ~/projects/disaid && npm run dev',
         'java -jar space-invaders.jar',
         'python3 bevo_search.py "hackathon emails"',
+        'export OMP_NUM_THREADS=8 && ./happy_primes',
         'sbatch --job-name=bobcats sc26_cluster.slurm',
+        'squeue -u arjit',
         'ls ~/events',
         './contact.sh --say-hi',
     ];

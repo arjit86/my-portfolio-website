@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="office">
+<html lang="en" data-theme="linux">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +10,8 @@
     <script>
         (function() {
             var valid = ['dark','light','office','linux'];
-            var saved = localStorage.getItem('theme');
-            var t = valid.includes(saved) ? saved : 'office';
+            var saved = localStorage.getItem('theme-v2');
+            var t = valid.includes(saved) ? saved : 'linux';
             document.documentElement.dataset.theme = t;
         })();
     </script>
@@ -60,8 +60,8 @@
         <h1 class="hero-name">Arjit Magar</h1>
         <p class="hero-subtitle"><span id="typed"></span><span class="cursor"></span></p>
         <p class="hero-bio">
-            <span class="bio-default">Welcome to my Grand Prix. EE student at Texas State — running full throttle on embedded systems, robotics, and applied machine learning.</span>
-            <span class="bio-linux">EE student @ Texas State. I write firmware, build robots, train ML models, and run the big jobs on clusters. <code>sudo make it work</code></span>
+            <span class="bio-default">Welcome to my Grand Prix. EE student at Texas State — running full throttle on embedded systems, robotics, applied machine learning, and high-performance computing.</span>
+            <span class="bio-linux">EE student @ Texas State. I write firmware, build robots, train ML models, and parallelize the big jobs across HPC clusters. <code>sudo make it work</code></span>
         </p>
         <div class="hero-cta">
             <a href="#projects" class="btn-grad">View My Work</a>
@@ -85,8 +85,9 @@
             </div>
             <div class="about-text">
                 <h3>Engineer &amp; Researcher<br> Building Real Things</h3>
-                <p>I'm a sophomore at Texas State University studying Electrical Engineering with a Computer Engineering focus and a minor in Applied Mathematics. I care deeply about making systems that work reliably, from microcontroller firmware to data analysis pipelines.</p>
+                <p>I'm a sophomore at Texas State University studying Electrical Engineering with a Computer Engineering focus and a minor in Applied Mathematics. I care deeply about making systems that work reliably, from microcontroller firmware to parallel code running on HPC clusters.</p>
                 <p>Currently I'm doing undergraduate research in the Lee Lab on semiconductor device characterization, engineering a driver display for the Formula SAE team, and helping students master circuit analysis as an SI Leader.</p>
+                <p>On the computing side, I competed with Team Bobcats in the SC26 Student Cluster Competition, the first time Texas State has entered, and attended PEARC26 as a Student Program Protégé.</p>
                 <div class="stats">
                     <div class="stat"><div class="stat-n">3.96</div><div class="stat-l">GPA</div></div>
                     <div class="stat"><div class="stat-n" id="project-count">4</div><div class="stat-l">Active Projects</div></div>
@@ -187,6 +188,25 @@
                         </ul>
                     </div>
                 </div>
+                <div class="exp-head" style="margin-top: 2.5rem;">High-Performance Computing</div>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-date">Nov 2026</div>
+                        <div class="tl-role">Student Cluster Competition — Team Bobcats</div>
+                        <div class="tl-org">SC26, Chicago, IL</div>
+                        <ul class="tl-ul">
+                            <li>Represented Texas State in its first-ever SC Student Cluster Competition, building, tuning, and running a cluster alongside student teams from around the world</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-date">Jul 2026</div>
+                        <div class="tl-role">Student Program Protégé</div>
+                        <div class="tl-org">PEARC26, Minneapolis, MN</div>
+                        <ul class="tl-ul">
+                            <li>Attended talks and sessions on high-performance and research computing as a first-time attendee in the PEARC student program</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -284,7 +304,7 @@
                 <p class="proj-desc">Built a full-stack disaster response app that triages a user's help request as emergency or non-emergency and either routes them to the right resource or pulls in their live location to connect them with the right authority. Integrated the Google Gemini API to reason over user input, significantly cutting the back-and-forth typically required with a human dispatcher for routine requests.</p>
             </div>
             <div class="card reveal">
-                <div class="proj-img proj-img-placeholder">👾</div>
+                <img src="src/assets/images/project-space-invaders.jpg" alt="Space Invaders with the purple arcade grid and old PC backgrounds" class="proj-img" style="object-position: top;">
                 <div class="tags">
                     <span class="tag">Java</span><span class="tag">Swing</span>
                     <span class="tag">OOP</span><span class="tag">Git</span>
@@ -349,7 +369,9 @@
                     <div class="chip">⚙️ Function Generator</div>
                     <div class="chip">🔌 DMM</div>
                     <div class="chip">⚡ LT Spice</div>
-                    <div class="chip">🖥️ Unix / BASH</div>
+                    <div class="chip">🖥️ Linux / Bash</div>
+                    <div class="chip">🧵 OpenMP</div>
+                    <div class="chip">🗄️ HPC Clusters</div>
                     <div class="chip">💻 Git / GitHub</div>
                 </div>
             </div>
@@ -367,6 +389,10 @@
                     <div class="domain-box pink">
                         <div class="domain-head">Research</div>
                         <p>TLM Extraction · Linear Regression · Device Characterization · TCAD Validation · Statistical Analysis</p>
+                    </div>
+                    <div class="domain-box purple">
+                        <div class="domain-head">High-Performance Computing</div>
+                        <p>Parallel Programming · OpenMP Reductions · Race Conditions · Speedup Analysis · Cluster Computing</p>
                     </div>
                     <div class="domain-box blue">
                         <div class="domain-head">Mathematics</div>

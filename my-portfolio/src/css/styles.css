@@ -898,16 +898,16 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.82
 
 /* =====================================================================
    LINUX THEME — the page reads like an Ubuntu terminal session.
-   Aubergine background, white text, Ubuntu's prompt colours, one font.
+   Black background, white text, Ubuntu's prompt colours, one font.
    Every section is a prompt + command, followed by its plain-text output.
    ===================================================================== */
 [data-theme="linux"] {
-    --bg: #300a24;          /* Ubuntu terminal aubergine */
-    --bg2: #300a24;
-    --card: #300a24;
+    --bg: #000000;
+    --bg2: #000000;
+    --card: #000000;
     --text: #eeeeec;
     --muted: #c3b1bf;
-    --border: #5c3352;
+    --border: #3a3a3a;
     --u-green: #8ae234;     /* user@host, as in Ubuntu's prompt */
     --u-blue: #729fcf;      /* paths and directories */
     --u-purple: #ad7fa8;    /* accent */
@@ -917,11 +917,11 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.82
     --pink: var(--u-purple);
     --grad: var(--u-purple);
     --green: var(--u-purple);
-    --nav-bg: #2c0920;
-    --nav-scrolled: #2c0920;
+    --nav-bg: #000000;
+    --nav-scrolled: #000000;
     --surface: transparent;
     --bar-bg: transparent;
-    --code-bg: #3d1230;
+    --code-bg: #1a1a1a;
 }
 
 /* One terminal font for everything */
@@ -944,7 +944,6 @@ html[data-theme="linux"] { font-size: 112.5%; }
 [data-theme="linux"] .card::before,
 [data-theme="linux"] .card::after,
 [data-theme="linux"] .img-frame,
-[data-theme="linux"] .proj-img,
 [data-theme="linux"] .edu-icon,
 [data-theme="linux"] .award-icon,
 [data-theme="linux"] .badge-dot,
@@ -1134,7 +1133,22 @@ html[data-theme="linux"] { font-size: 112.5%; }
 
 /* projects = ls -l, one entry per block */
 [data-theme="linux"] .proj-grid { display: block; }
-[data-theme="linux"] .proj-grid .card { display: flex; flex-direction: column; margin-bottom: 1.3rem; }
+[data-theme="linux"] .proj-grid .card {
+    display: grid; grid-template-columns: 220px 1fr; column-gap: 1.4rem;
+    grid-template-areas: "img title" "img date" "img desc" "img tags";
+    grid-template-rows: auto auto auto 1fr;
+    margin-bottom: 1.8rem;
+}
+[data-theme="linux"] .proj-grid .proj-img {
+    grid-area: img; width: 220px; height: 150px !important; margin: 0.2rem 0 0;
+    object-fit: cover; border-radius: 0; border: 1px solid var(--border);
+    filter: none !important;
+}
+[data-theme="linux"] .proj-grid .proj-img-placeholder { background: var(--code-bg); font-size: 2.4rem; }
+[data-theme="linux"] .proj-grid .proj-title { grid-area: title; }
+[data-theme="linux"] .proj-grid .proj-date { grid-area: date; }
+[data-theme="linux"] .proj-grid .proj-desc { grid-area: desc; }
+[data-theme="linux"] .proj-grid .tags { grid-area: tags; align-self: start; }
 [data-theme="linux"] .proj-grid .proj-title { order: 1; color: var(--u-blue); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.1rem; }
 [data-theme="linux"] .proj-grid .proj-title::before { content: 'drwxr-xr-x  '; color: var(--muted); font-weight: 400; white-space: pre; }
 [data-theme="linux"] .proj-grid .proj-title::after { content: '/'; }
@@ -1222,6 +1236,8 @@ html[data-theme="linux"] { font-size: 112.5%; }
 @media (max-width: 700px) {
     [data-theme="linux"] .skill-item { grid-template-columns: 8rem 1fr auto; }
     [data-theme="linux"] .proj-grid .proj-title::before { content: ''; }
+    [data-theme="linux"] .proj-grid .card { grid-template-columns: 1fr; grid-template-areas: "title" "date" "img" "desc" "tags"; }
+    [data-theme="linux"] .proj-grid .proj-img { width: 100%; max-width: 360px; height: 180px !important; margin: 0.3rem 0 0.4rem 1.5rem; }
 }
 
 /* The clock isn't used */
