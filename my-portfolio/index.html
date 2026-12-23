@@ -84,7 +84,7 @@
                 <img src="src/assets/images/profile-headshot.jpg" alt="Arjit Magar">
             </div>
             <div class="about-text">
-                <h3>Engineer &amp; Researcher<br>Building Real Things</h3>
+                <h3>Engineer &amp; Researcher<br> Building Real Things</h3>
                 <p>I'm a sophomore at Texas State University studying Electrical Engineering with a Computer Engineering focus and a minor in Applied Mathematics. I care deeply about making systems that work reliably, from microcontroller firmware to data analysis pipelines.</p>
                 <p>Currently I'm doing undergraduate research in the Lee Lab on semiconductor device characterization, engineering a driver display for the Formula SAE team, and helping students master circuit analysis as an SI Leader.</p>
                 <div class="stats">
@@ -201,11 +201,12 @@
             <div class="card reveal">
                 <img src="src/assets/images/project-drivers-display.jpg" alt="Driver's Display" class="proj-img" style="object-position: center 30%;">
                 <div class="tags">
-                    <span class="tag">ESP32</span><span class="tag">CAN Bus</span>
-                    <span class="tag">Embedded C</span><span class="tag">OLED</span>
+                    <span class="tag">Teensy 4.1</span><span class="tag">CAN Bus</span>
+                    <span class="tag">C++</span><span class="tag">SPI TFT</span>
                 </div>
+                <div class="proj-date">November 2025 – Present · BR27 car · Honors project</div>
                 <div class="proj-title">Driver's Display — Formula SAE</div>
-                <p class="proj-desc">ESP32-based cockpit display with real-time vehicle telemetry over the CAN bus. Built embedded C firmware to decode CAN messages and render driver-critical data reliably on an OLED screen.</p>
+                <p class="proj-desc">A custom dash for the team's car, for an estimated $160 to $235 in parts instead of a $1,300+ commercial unit. A Teensy 4.1 listens to the engine computer on the CAN bus, decodes the readings, checks warning limits and draws them on a TFT screen. Prototyped with two ESP32 boards first; the design passed the team's Preliminary Design Review in September 2026.</p>
             </div>
             <div class="card reveal">
                 <img src="src/assets/images/project-jitbot.jpg" alt="JitBot Sumo Bot" class="proj-img" style="height:220px; object-position: center 20%; filter: saturate(1.1) contrast(1.08) brightness(0.88) drop-shadow(0 4px 16px rgba(26,107,255,0.25));">
@@ -213,8 +214,9 @@
                     <span class="tag">Arduino</span><span class="tag">L298N</span>
                     <span class="tag">RF 2.4GHz</span><span class="tag">Mecanum</span>
                 </div>
+                <div class="proj-date">January 2026 – May 2026 · IEEE RAS</div>
                 <div class="proj-title">JitBot — Competitive Sumo Bot</div>
-                <p class="proj-desc">Led a 4-person team to design and build a Sumo Bot with mecanum wheel kinematics, custom PWM motor control via L298N, and a 2.4 GHz RF system — securing 3 wins in 5 competitive rounds at IEEE RAS.</p>
+                <p class="proj-desc">A wireless sumo robot built to push its opponent out of the ring. Wrote the Arduino firmware for PWM motor control through an L298N H-bridge driver, set up 2.4 GHz wireless control, and used mecanum wheels and a low front wedge for grip. Won 3 of 5 competition rounds.</p>
             </div>
             <div class="card reveal">
                 <img src="src/assets/images/project-tlm-research.svg" alt="TLM Research" class="proj-img">
@@ -226,6 +228,15 @@
                 <p class="proj-desc">End-to-end Transfer Length Method pipeline extracting sheet and contact resistance from multi-device combinatorial measurements, with visualization of device-to-device variation and TCAD simulation validation.</p>
             </div>
             <div class="card reveal">
+                <img src="src/assets/images/project-prime-pioneer.jpg" alt="OpenMP parallel loop for the happy prime check" class="proj-img" style="object-position: top left;">
+                <div class="tags">
+                    <span class="tag">C++</span><span class="tag">OpenMP</span><span class="tag">Fortran</span><span class="tag">Parallel Computing</span>
+                </div>
+                <div class="proj-date">August 2025 – September 2025</div>
+                <div class="proj-title">Parallel Prime Pioneer</div>
+                <p class="proj-desc">Counts the primes up to 1 million that are also happy numbers: 11,144 of them in 0.666 s. Split the main loop across threads with OpenMP, using a reduction so threads don't overwrite a shared count, for a 5.08x speedup over sequential. Optimizing further in Fortran pushed it to 73.5x.</p>
+            </div>
+            <div class="card reveal">
                 <img src="src/assets/images/project-rf-modulation.jpg" alt="RF Modulation System" class="proj-img" style="object-fit: contain; height: 220px;">
                 <div class="tags">
                     <span class="tag">MATLAB</span><span class="tag">AM/FM</span>
@@ -235,35 +246,62 @@
                 <p class="proj-desc">MATLAB-based AM/FM communication system implementing modulation, demodulation, filtering, and audio signal recovery. Successfully transmitted, received, and decoded audio and digital messages over RF channels under real-world conditions.</p>
             </div>
             <div class="card reveal">
+                <img src="src/assets/images/project-lowpass-filter.jpg" alt="Low-pass RF filter board" class="proj-img">
+                <div class="tags">
+                    <span class="tag">Keysight ADS</span><span class="tag">S-Parameters</span><span class="tag">RF</span><span class="tag">SMD Soldering</span>
+                </div>
+                <div class="proj-date">Summer 2026 · NSF Spectrum Sizzle</div>
+                <div class="proj-title">Low-Pass RF Filter</div>
+                <p class="proj-desc">Took a 50-ohm, three-element low-pass filter from calculated values to an ADS simulation to a soldered microstrip board, with a cutoff near 500 MHz. Swapped ideal values for real parts (82 nH for 79.58 nH) and simulated S-parameters from 100 kHz to 3 GHz, including how a tiny 1 nH ground inductance shifts the response.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-bandpass-filter.jpg" alt="Tunable bandpass filter board" class="proj-img">
+                <div class="tags">
+                    <span class="tag">Keysight ADS</span><span class="tag">Varactors</span><span class="tag">Network Analyzer</span><span class="tag">RF</span>
+                </div>
+                <div class="proj-date">June 2026 · NSF Spectrum Sizzle</div>
+                <div class="proj-title">Tunable Bandpass Filter</div>
+                <p class="proj-desc">A bandpass filter whose passband moves with a voltage. Two coupled LC resonators set the band, and varactors replace the fixed capacitors so raising the bias pushes the passband up. Simulated the ideal circuit in ADS (peak at 300.1 MHz), then measured the real board from 100 kHz to 3 GHz on an Agilent E5071C network analyzer.</p>
+            </div>
+            <div class="card reveal">
+                <img src="src/assets/images/project-radar-har.jpg" alt="Two TI radars sharing a trigger signal" class="proj-img">
+                <div class="tags">
+                    <span class="tag">TI mmWave</span><span class="tag">MATLAB</span><span class="tag">Python</span><span class="tag">2D FFT</span><span class="tag">CNN</span>
+                </div>
+                <div class="proj-date">July 2026 – August 2026 · NSF Spectrum Sizzle</div>
+                <div class="proj-title">Radar Human Activity Classification</div>
+                <p class="proj-desc">Used two FMCW radars and a CNN to tell whether a person is standing, walking toward or walking away, with no camera. Built the pipeline that turns raw radar data into range-velocity maps with a 2D FFT, and synced both radars on a shared 25 Hz trigger. When one radar dropped to about 60% confidence, the combined result stayed above 80%.</p>
+            </div>
+            <div class="card reveal">
                 <img src="src/assets/images/project-disaid.jpg" alt="DisAID Disaster Response Assistant" class="proj-img" style="object-fit: contain; background: #fff;">
                 <div class="tags">
                     <span class="tag">React</span><span class="tag">Node.js</span>
                     <span class="tag">Express</span><span class="tag">SQLite</span>
                     <span class="tag">Gemini API</span>
                 </div>
-                <div class="proj-date">June 2026 – Present</div>
+                <div class="proj-date">October 2025</div>
                 <div class="proj-title">DisAID — Disaster Response Assistant</div>
                 <p class="proj-desc">Built a full-stack disaster response app that triages a user's help request as emergency or non-emergency and either routes them to the right resource or pulls in their live location to connect them with the right authority. Integrated the Google Gemini API to reason over user input, significantly cutting the back-and-forth typically required with a human dispatcher for routine requests.</p>
             </div>
             <div class="card reveal">
                 <div class="proj-img proj-img-placeholder">👾</div>
                 <div class="tags">
-                    <span class="tag">Java</span><span class="tag">OOP</span>
-                    <span class="tag">SOLID</span><span class="tag">Event-Driven</span>
+                    <span class="tag">Java</span><span class="tag">Swing</span>
+                    <span class="tag">OOP</span><span class="tag">Git</span>
                 </div>
-                <div class="proj-date">January 2026 – May 2026</div>
+                <div class="proj-date">Fall 2025 · OOP class project</div>
                 <div class="proj-title">Space Invaders Game</div>
-                <p class="proj-desc">Rebuilt a Java Space Invaders game from a tangled single class into separate input, logic, and rendering components following SRP and OCP principles, making it far easier to add features without breaking existing code. Added support for custom sprites, backgrounds, music, and continuous shooting through event-driven programming and custom exceptions, so players can tweak gameplay without touching the underlying code.</p>
+                <p class="proj-desc">Made an existing Java Space Invaders game customizable without turning it into one giant class. Added menus to swap the ship, invaders, bullets, music and background while the game runs, including custom URLs. Built three animated backgrounds with the Strategy pattern, and custom exceptions so a bad image or music link shows a clear error instead of crashing.</p>
             </div>
             <div class="card reveal">
                 <img src="src/assets/images/project-bevo-search.jpg" alt="BEVO Search" class="proj-img">
                 <div class="tags">
-                    <span class="tag">Python</span><span class="tag">SQL</span>
-                    <span class="tag">InterSystems IRIS</span><span class="tag">C#</span>
+                    <span class="tag">Unity</span><span class="tag">C#</span>
+                    <span class="tag">Python</span><span class="tag">InterSystems IRIS</span>
                 </div>
-                <div class="proj-date">November 2025 – Present</div>
+                <div class="proj-date">September 2024 · Team of four</div>
                 <div class="proj-title">BEVO Search</div>
-                <p class="proj-desc">Developed a semantic email search tool that pulls messages from Gmail via the Google API and converts them into vectors with sentence_transformers to search by meaning instead of exact keyword matches. Tested against a set of 50 emails and found it surfaced roughly 20% more relevant results than exact-keyword search by matching on meaning instead of literal wording.</p>
+                <p class="proj-desc">An email search that matches meaning instead of exact words. It pulls emails from Gmail, turns them into vectors with sentence transformers, and shows the closest matches in a Unity app styled like a game. My part was the Unity animation and code. On 50 test emails it found roughly 20% more relevant results than keyword search.</p>
             </div>
         </div>
     </div>

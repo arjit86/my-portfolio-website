@@ -503,7 +503,7 @@
 function updateNavBg() {
     const theme = document.documentElement.dataset.theme;
     const scrolled = scrollY > 60;
-    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)', linux: 'rgba(14,16,20,0.94)' };
+    const scrolledBg = { dark: 'rgba(2,6,16,0.98)', light: 'rgba(240,244,255,0.98)', office: 'rgba(255,255,255,0.99)', linux: '#101214' };
     document.getElementById('nav').style.background = scrolled ? (scrolledBg[theme] || scrolledBg.dark) : 'var(--nav-bg)';
 }
 window.addEventListener('scroll', updateNavBg);
@@ -551,7 +551,7 @@ window.addEventListener('scroll', updateNavBg);
     const cmds = [
         'cat ~/about.txt',
         'ls ~/projects',
-        'cd ~/projects/drivers-display && idf.py flash monitor',
+        'cd ~/projects/drivers-display && pio run -t upload',
         'candump can0 | grep FSAE',
         './jitbot --drive mecanum --mode sumo',
         'python3 tlm_extract.py --devices 1000 --plot boxplot',
